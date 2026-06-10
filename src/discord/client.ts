@@ -1,9 +1,9 @@
-import { Client, Events, GatewayIntentBits } from "discord.js";
+import { Client, Events, GatewayIntentBits, MessageFlags } from "discord.js";
 
 import { env } from "@/config/env";
 
 import { commands } from "./commands";
-import type { ChatInputCommand } from "./commands/types";
+import type { ChatInputCommand } from "./commands";
 
 const client = new Client({
   intents: [
@@ -46,7 +46,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
 
       await interaction.reply({
         content: message,
-        ephemeral: true,
+        flags: MessageFlags.Ephemeral,
       });
     }
   }

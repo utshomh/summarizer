@@ -1,13 +1,14 @@
-import { SlashCommandBuilder } from "discord.js";
+import { MessageFlags, SlashCommandBuilder } from "discord.js";
 
 import { env } from "@/config/env";
 import { summarize } from "@/services/summarizer";
 
-import type { ChatInputCommand } from "./types";
+import type { ChatInputCommand } from ".";
+import { collectRecentMessages } from "../utils/collectMessage";
 
 const summaryModes = ["short", "detailed"] as const;
 
-type SummaryMode = (typeof summaryModes)[number];
+export type SummaryMode = (typeof summaryModes)[number];
 
 function getSummaryMode(value: string | null): SummaryMode {
   return value && summaryModes.includes(value as SummaryMode)
@@ -46,13 +47,24 @@ export const summarizeCommand = {
     const isPublic = interaction.options.getBoolean("public", false) ?? false;
 
     try {
-      await interaction.deferReply({ ephemeral: !isPublic });
+      await interaction.deferReply(
+        isPublic ? {} : { flags: MessageFlags.Ephemeral },
+      );
 
       await interaction.editReply(
         `Summarizing ${last} messages in ${mode} mode...`,
       );
 
-      const summary = await summarize([]);
+      const messages = await collectRecentMessages(interaction, last);
+
+      if (messages.length === 0) {
+        await interaction.editReply(
+          "I could not find any readable messages to summarize.",
+        );
+        return;
+      }
+
+      const summary = await summarize(messages, mode);
 
       await interaction.editReply(summary);
     } catch (error) {

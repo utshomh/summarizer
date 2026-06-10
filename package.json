@@ -3,7 +3,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "register": "bun run src/utils/register.ts",
+    "register": "bun run src/discord/register.ts",
     "dev": "bun run --watch src/app.ts",
     "start": "bun run src/app.ts"
   },
