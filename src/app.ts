@@ -1,3 +1,7 @@
-import { env } from "./config/env";
+import { start } from "@/discord/client";
 
-console.log(env);
+try {
+  await start();
+} catch (error) {
+  console.error("Failed to start discord client: ", error);
+}

@@ -7,6 +7,7 @@ const envSchema = z.object({
   GROQ_API_KEY: z.string().min(1),
   GROQ_API_MODEL: z.string().min(1),
 
+  MIN_SUMMARY_MESSAGE: z.coerce.number(),
   MAX_SUMMARY_MESSAGE: z.coerce.number(),
   MAX_SUMMARY_CHARS: z.coerce.number(),
 });

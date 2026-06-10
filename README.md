@@ -1,15 +1,24 @@
-# summerizer
+# summarizer
 
-To install dependencies:
+discord bot for summarizing chats (with the help of ai).
+
+## run it locally:
+
+clone the repo:
+
+```bash
+git clone https://github.com/utshomh/summarizer
+```
+
+install dependencies:
 
 ```bash
 bun install
 ```
-
-To run:
+run:
 
 ```bash
-bun run index.ts
+bun run start
 ```
 
-This project was created using `bun init` in bun v1.2.3. [Bun](https://bun.sh) is a fast all-in-one JavaScript runtime.
+assuming you have [bun](https://bun.sh) installed on your system.
