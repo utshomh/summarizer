@@ -1,0 +1,16 @@
+{
+  "name": "summerizer",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "register": "bun run src/utils/register.ts",
+    "dev": "bun run --watch src/app.ts",
+    "start": "bun run src/app.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}
